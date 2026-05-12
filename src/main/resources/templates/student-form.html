@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        input {
+            width: 300px;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Student Form</h1>
+
+<form th:action="@{/students/save}"
+      th:object="${student}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <label>Name</label>
+    <br>
+
+    <input type="text" th:field="*{name}">
+    <br>
+
+    <span class="error"
+          th:errors="*{name}"></span>
+
+    <br><br>
+
+    <label>Email</label>
+    <br>
+
+    <input type="text" th:field="*{email}">
+    <br>
+
+    <span class="error"
+          th:errors="*{email}"></span>
+
+    <br><br>
+
+    <label>Age</label>
+    <br>
+
+    <input type="number" th:field="*{age}">
+    <br>
+
+    <span class="error"
+          th:errors="*{age}"></span>
+
+    <br><br>
+
+    <button type="submit">Save</button>
+
+</form>
+
+<br>
+
+</html>
